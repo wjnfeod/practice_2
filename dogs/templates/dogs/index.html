@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dog API — Породы собак</title>
+</head>
+<body>
+
+    <h1>Породы собак</h1>
+
+    <h2>Поиск фотографий собак</h2>
+
+    <form method="GET">
+        <input
+            type="text"
+            name="breeds"
+            placeholder="Например: akita, beagle, boxer"
+            value="{{ search }}"
+        >
+
+        <button type="submit">Найти фотографии</button>
+    </form>
+
+    {% if error_message %}
+        <p>{{ error_message }}</p>
+    {% endif %}
+
+    {% if search %}
+        <h2>Результаты поиска</h2>
+
+        {% if dog_images %}
+            {% for breed, images in dog_images.items %}
+                <h3>{{ breed }}</h3>
+
+                {% for image in images %}
+                    <img
+                        src="{{ image }}"
+                        width="200"
+                        alt="Фотография собаки породы {{ breed }}"
+                    >
+                {% endfor %}
+
+            {% endfor %}
+        {% elif not error_message %}
+            <p>Фотографии не найдены. Проверьте названия пород.</p>
+        {% endif %}
+    {% endif %}
+
+    <hr>
+
+    <h2>Список всех пород собак</h2>
+
+    <ul>
+        {% for breed, sub_breeds in breeds.items %}
+            <li>
+                {{ breed }}
+
+                {% if sub_breeds %}
+                    — Подпороды:
+                    {{ sub_breeds|join:", " }}
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>
